@@ -1,6 +1,6 @@
 {
   "name": "skill-switchboard",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Skill Switchboard: a Claude Code panel for your skills and connectors: Skills and Connectors tabs, a search, an Active Only filter, and a switch on every row. Point it at your skills library (a folder, a server, a git repository or a download) to install skills from it with one click.",
   "author": {
     "name": "couriard",

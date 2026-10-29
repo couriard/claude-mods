@@ -654,6 +654,8 @@ ${desc.map((l, i) => `<text class="s" x="${ROW_X}" y="${41 + i * 15}" font-famil
 const switchWords = (c: { name: string; isOn: boolean }, busy: string): string => (busy === c.name ? '…' : c.isOn ? 'Switch Off' : 'Switch On')
 // About 4px at the panel's text size: a four-per-em space and a hair space, neither of which collapses.
 const SWITCH_INSET = '\u2005\u200a'
+// The switch link's target. Never opened: the panel answers the press itself.
+const switchHref = (name: string): string => `https://skill-switchboard.invalid/switch/${encodeURIComponent(name)}`
 
 // One row's worth: an installed skill, a library entry not installed here, or a connector.
 // `canSwitch` false draws the row without a switch (a connector managed in its own settings).
@@ -746,7 +748,7 @@ export const register: Register = (on, options) => {
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const ui = $.ui.resolve(e)
-    const { Box, Text, Button } = ui
+    const { Box, Text, Button, Markdown } = ui
     const list = await read($, installed)
     const v = await read($, view)
     const vaultList = await read($, vault)
@@ -890,23 +892,20 @@ export const register: Register = (on, options) => {
             ) : 'Svg' in ui ? (
               <Box key={`card-${c.name}`} flexDirection="column" marginBottom={1}>
                 <ui.Svg source={rowSvg(rowW, c)} alt={`${c.name}: ${c.isOn ? 'on' : 'off'}`} width={rowW} height={rowHeight(wrapText(c.description || 'No description in its file.', ROW_DESC, rowW - ROW_X * 2, 2).length)} />
-                {/* Underlined at rest, not on hover. A desktop button has no
-                    underline setting, so the words are ordinary underlined text, and the button lies
-                    exactly over them carrying the same words, so its hover highlight always fits them
-                    whatever size the desktop draws them at. The keyed box is the hover group that takes the
-                    underline off while the pointer is over it. */}
+                {/* The switch is one clickable link, drawn by the app as it draws links in a reply.
+                    It used to be underlined words with a native button laid exactly over them; an
+                    app update moved the button, so the words showed twice. One copy cannot drift.
+                    The sliver before it lines the words up with the row's text above. */}
                 {c.canSwitch === false ? null : (
                 <Box key={`switch-box-${c.name}`} flexDirection="row">
-                  {/* A sliver before the words, the button's own inner padding (about 4px), kept out
-                      of the underline: the hover highlight then pads both sides evenly, and the
-                      words line up with the row's text above. */}
                   <Text>{SWITCH_INSET}</Text>
-                  <Text underline dimColor={c.isOn} hover={{ underline: false }}>
-                    {switchWords(c, v.busy)}
-                  </Text>
-                  <Box position="absolute" left={0} top={0}>
-                    <Button key={`switch-${c.name}`} label={switchWords(c, v.busy)} plain dimColor={c.isOn} onPress={() => flip(c.name)} />
-                  </Box>
+                  <Markdown
+                    key={`switch-${c.name}`}
+                    text={`[${switchWords(c, v.busy)}](${switchHref(c.name)})`}
+                    dimColor={c.isOn}
+                    pressableLinks={[switchHref(c.name)]}
+                    onLinkPress={() => flip(c.name)}
+                  />
                 </Box>
                 )}
               </Box>

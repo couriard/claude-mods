@@ -221,34 +221,31 @@ test('the desktop: Skills | Connectors buttons, Active Only, drawn rows with a s
   expect(top).toContain('tab-skills')
   // No cards: each row a drawing with a hairline above, and a small plain button under it, at the left.
   const holder = JSON.stringify(await pane.find({ key: 'card-plan-interview' }))
-  expect(holder).toContain('"plain":true')
   expect(holder).toContain('<line class=\\"ln\\"')
   expect(await pane.find({ key: 'card-plan-interview' })).toBeDefined()
   expect(await pane.find({ key: 'card-style-check' })).toBeDefined()
   expect(await pane.find({ key: 'tab-gates' })).toBeUndefined()
-  // The switch's words are underlined text at rest, not on hover, with a blank button laid over them.
+  // The switch is one clickable link: one copy of its words, nothing laid over them.
   const sw = JSON.stringify(await pane.find({ key: 'switch-box-plan-interview' }))
-  expect(sw).toContain('Switch Off')
-  expect(sw).toContain('"underline":true')
-  expect(sw).toContain('"hover":{"underline":false}')
-  expect(sw).toContain('"position":"absolute"')
+  expect(sw).toContain('[Switch Off](https://skill-switchboard.invalid/switch/')
+  expect(sw).not.toContain('"position":"absolute"')
   expect(JSON.stringify(await pane.find({ key: 'switch-plan-interview' }))).toContain('Switch Off')
   await svgsValid()
 
   // Off, then the switched-off list and the vault, then on again.
-  await pane.press({ key: 'switch-plan-interview' })
+  await pane.press({ key: 'switch-plan-interview', link: { href: 'https://skill-switchboard.invalid/switch/plan-interview' } })
   expect(JSON.parse(files.get(`${PROJECT}/.claude/settings.json`) ?? '{}').skillOverrides['plan-interview']).toBe('off')
   await pane.press({ key: 'show-active-fallback' })
   expect(JSON.stringify(await pane.find({ key: 'show-active-fallback' }))).toContain('☐\u00a0\u00a0Active Only')
   expect(await pane.find({ key: 'card-plan-interview' })).toBeDefined()
   expect(await pane.find({ key: 'card-copywriting' })).toBeDefined()
   await svgsValid()
-  await pane.press({ key: 'switch-plan-interview' })
+  await pane.press({ key: 'switch-plan-interview', link: { href: 'https://skill-switchboard.invalid/switch/plan-interview' } })
   expect(JSON.parse(files.get(`${PROJECT}/.claude/settings.json`) ?? '{}').skillOverrides['plan-interview']).toBeUndefined()
 
   // Installing a skill from the library.
   expect(await pane.find({ key: 'card-security-review' })).toBeDefined()
-  await pane.press({ key: 'switch-security-review' })
+  await pane.press({ key: 'switch-security-review', link: { href: 'https://skill-switchboard.invalid/switch/security-review' } })
   expect(JSON.parse(files.get(`${PROJECT}/.claude/skills/security-review/.from-vault.json`) ?? '{}').folder).toBe('Skills')
   await pane.press({ key: 'show-active-fallback' })
   expect(await pane.find({ key: 'card-security-review' })).toBeDefined()
@@ -293,20 +290,20 @@ test('the Connectors tab switches a connector for the session and records how to
   expect(JSON.stringify(await pane.find({ key: 'card-Docs' }))).toContain('8 tools')
 
   // Switching Docs off goes through the app's switch, by its id.
-  await pane.press({ key: 'switch-Docs' })
+  await pane.press({ key: 'switch-Docs', link: { href: 'https://skill-switchboard.invalid/switch/Docs' } })
   expect(switched).toEqual([{ connector: 'id-docs', enabled: false }])
   expect(await pane.find({ key: 'card-Docs' })).toBeUndefined()
 
   // Unticked: the switched-off ones; Video on.
   await pane.press({ key: 'show-active-fallback' })
   expect(await pane.find({ key: 'card-Docs' })).toBeDefined()
-  await pane.press({ key: 'switch-Video' })
+  await pane.press({ key: 'switch-Video', link: { href: 'https://skill-switchboard.invalid/switch/Video' } })
   expect(switched[1]).toEqual({ connector: 'id-video', enabled: true })
 
   // A server the app's switch cannot reach is switched off by the panel for the session: no call to
   // the app, its tools refused, and it lists with the switched-off ones until switched back on.
   await pane.press({ key: 'show-active-fallback' })
-  await pane.press({ key: 'switch-pdf-viewer' })
+  await pane.press({ key: 'switch-pdf-viewer', link: { href: 'https://skill-switchboard.invalid/switch/pdf-viewer' } })
   expect(switched.some(x => x.connector === 'pdf-viewer')).toBe(false)
   expect(await pane.find({ key: 'card-pdf-viewer' })).toBeUndefined()
   const refused = await $.tool.check({ tool: 'mcp__pdf-viewer__display_pdf', input: {} } as never)
@@ -315,7 +312,7 @@ test('the Connectors tab switches a connector for the session and records how to
   expect(JSON.stringify(other)).not.toContain('deny')
   await pane.press({ key: 'show-active-fallback' })
   expect(JSON.stringify(await pane.find({ key: 'card-pdf-viewer' }))).toContain('Off for this session')
-  await pane.press({ key: 'switch-pdf-viewer' })
+  await pane.press({ key: 'switch-pdf-viewer', link: { href: 'https://skill-switchboard.invalid/switch/pdf-viewer' } })
   expect(JSON.stringify(await $.tool.check({ tool: 'mcp__pdf-viewer__display_pdf', input: {} } as never))).not.toContain('deny')
 
   // Each connector's state before its first change is kept, for session.end to put back. (The test
@@ -360,7 +357,7 @@ for (const [label, location, expectFirst] of [
     expect(ran.map(a => a.join(' ')).some(c => c.startsWith(expectFirst))).toBe(true)
     expect(ran.some(a => a[0] === 'ssh')).toBe(false)
     expect(await pane.find({ key: 'card-copywriting' })).toBeDefined()
-    await pane.press({ key: 'switch-copywriting' })
+    await pane.press({ key: 'switch-copywriting', link: { href: 'https://skill-switchboard.invalid/switch/copywriting' } })
     const rsync = ran.find(a => a[0] === 'rsync')
     const source = String(rsync?.[rsync.length - 2])
     if (label === 'a folder here') expect(source).toBe('/pretend/home/skills/Skills/copywriting/')
