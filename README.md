@@ -15,6 +15,10 @@ Mods for [Claude Code](https://code.claude.com): small additions to its own inte
 
 One panel for your skills and connectors, each with a switch, a search, and a one-click install from your own skills library. Open it with `/skill-switchboard`.
 
+![Skill Switchboard in the terminal: a skill is switched off, then another is found in the library and switched on](plugins/skill-switchboard/docs/demo.gif)
+
+*Recorded in the terminal with sample skills, and sped up slightly. The desktop app draws it like this:*
+
 <img src="plugins/skill-switchboard/docs/skills.png" alt="The Skill Switchboard: the Skills tab with three skills, each with a Switch Off link" width="360">
 
 ```
@@ -28,6 +32,10 @@ One panel for your skills and connectors, each with a switch, a search, and a on
 ## Fun Savvy Progress
 
 A live panel of your sub-agents, each with its name, model, the skills it used and a creature of its own, plus a progress bar above the prompt. Open it with `/agents-info`. A fork of [johnnyvizz's savvy-progress](https://github.com/johnnyvizz/claude-kit/tree/main/plugins/savvy-progress).
+
+![Fun Savvy Progress in the terminal: three sub-agents start, work and finish in the agents panel](plugins/fun-savvy-progress/docs/demo.gif)
+
+*Recorded in the terminal with sample work, and sped up slightly. The desktop app adds the creatures:*
 
 <img src="plugins/fun-savvy-progress/docs/agents-panel.png" alt="The Fun Savvy Progress agents panel: totals, two sub-agents running and one finished" width="360">
 
