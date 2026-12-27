@@ -54,4 +54,6 @@ This repository is a plugin marketplace: the first install adds it, and every mo
 
 ## Licence
 
-MIT. Fun Savvy Progress keeps its original author's licence and credit; see its folder.
+[PolyForm Noncommercial 1.0.0](LICENSE). You can use, change and share this for free, but you can't sell it or use it to make money. Want to use it commercially? Get in touch through GitHub.
+
+Fun Savvy Progress is the exception. It's a fork, so it keeps its original author's licence (MIT) and credit; see its folder.

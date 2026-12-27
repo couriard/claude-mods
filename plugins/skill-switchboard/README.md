@@ -85,4 +85,6 @@ The checks run against a pretend computer and a pretend library; nothing on your
 
 ## Licence
 
-MIT, by [couriard](https://github.com/couriard).
+[PolyForm Noncommercial 1.0.0](LICENSE). You can use, change and share this for free, but you can't sell it or use it to make money. Want to use it commercially? Get in touch through GitHub.
+
+By [couriard](https://github.com/couriard).
